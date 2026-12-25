@@ -10,9 +10,9 @@
 
 ## Abstract
 
-Minecraft fire has no temperature, needs no air, and runs on a small table of integers, yet it can take down a forest. How much of real fire behavior survives such a simplification? We answered this by burning things: more than 30,000 controlled fires on an unmodified Java Edition 1.21.1 server, compared with percolation theory and with the energy content of real materials. Fire jumped at most two empty blocks sideways or down and five blocks up, and never farther in 8,640 attempts. In 32 × 32 forests of oak log columns five blocks tall, it had an even chance of crossing at a tree density of 0.254 (95% CI 0.250–0.258), more than twice the geometric minimum of 0.115 but less than half the 0.592 expected if only the four nearest neighbors could ignite.
+Fire in Minecraft spreads by local probabilistic rules that involve no temperature, oxygen, or heat flux. This study measured that fire in more than 30,000 repeated trials on an unmodified Java Edition 1.21.1 server and compared the results with percolation theory and with the heat content of real fuels. Fire crossed gaps of up to two empty blocks sideways or downward and five blocks upward; no crossing occurred in 8,640 trials beyond these limits. In 32 × 32 forests of oak log columns five blocks tall, the critical density, defined as the tree density at which fire crosses the forest with a probability of one half, was 0.254 (95% CI 0.250–0.258). This value lies between a geometric lower bound of 0.115, computed for the 36 neighbors within reach of fire, and the four-neighbor percolation threshold of 0.592.
 
-Fuel that burns away quickly protects a forest rather than endangering it. Plank forests needed a density of 0.549, and forests of leaves or wool almost never burned through, even with every cell filled. The energy side of the game fares worse. Its log-to-lava fuel ratio is off by a factor of about 134 (88–185 across our assumptions), logs burn to nothing in sealed rooms holding enough oxygen for about 1% of the job, and cows stand unharmed beside open lava. Minecraft captures the contest between spreading and burning out that decides the size of a fire. It does not capture energy, or anything else that fills the space between blocks.
+The critical density decreased with tree height and increased with the rate at which the material was consumed, reaching 0.549 for planks. Forests of leaves or wool showed no critical density: fire almost always died out before crossing, even when every cell was filled. Furnace fuel values did not follow real heat content, and the log-to-lava ratio differed from the real one by a factor of about 134 (88–185 depending on assumptions). Logs burned completely in sealed rooms containing enough oxygen for only about 1% of a log, and animals beside lava took no damage. These results indicate that Minecraft reproduces the competition between spread and burnout that governs the size of a fire, but not the amount of energy released or the transfer of heat through space.
 
 Keywords: Minecraft, fire spread, percolation, critical density, heat of combustion, lava
 
@@ -216,6 +216,8 @@ Table 2 lists the conditions. Gap and forest layouts were shuffled across the te
 
 <b>Missing physics.</b> A single log burned in a stone room with a 3 × 3 × 3 interior, either sealed or with the ceiling open. In separate tests we left fires on netherrack and on stone for 30,000 ticks, and we stood cows at several distances from lava, with cows in the lava as a control.
 
+<b>Photographs.</b> The measured runs took place on a server with no display, so no pictures of them exist. The photographs in this paper show scenes we rebuilt afterward in the same version of the game, with the same dimensions, materials, and ignition points. A small mod of our own moved the camera and saved the screen; it changed nothing else. None of the photographed fires enter the statistics. We burned several forests at density 0.36 and show one whose burned fraction was close to the measured average.
+
 <a name="c34"></a>
 
 ### 3.4 Statistical analysis
@@ -286,7 +288,9 @@ Flames live in empty cells beside fuel, never inside the fuel itself. To cross a
 
 <sub>Percent of trials, with 95% CI in parentheses. Each entry is 160 trials (480 for planks); rows for 3–6 blocks pool four gap widths.</sub>
 
-The game agreed without exception (Table 4). Fire crossed one-block gaps in all 2,880 trials. One block past the predicted limits and beyond, it crossed in 0 of 8,640. The odds do not taper toward zero with distance; the range simply ends.
+The game agreed without exception (Table 4). Fire crossed one-block gaps in all 2,880 trials. One block past the predicted limits and beyond, it crossed in 0 of 8,640. The odds do not taper toward zero with distance; the range simply ends. In Figure 1, the panel across a two-block gap burns while the one across a three-block gap is untouched.
+
+<p align="center"><img src="../photos/pgap.jpg" width="800" alt="Figure 1"><br>Figure 1. Gap experiment, re-created: two empty blocks on the left, three on the right. (a) At ignition, (b) after 800 ticks, (c) after 1,200 ticks</p>
 
 Inside the limit, longer-lasting and more ignitable materials did better. The hardest legal jump, five blocks up, separates them most clearly: logs made it 93.8% of the time, hay 90.6%, planks 79.8%, and wool 52.5% (chi-square test, p &lt; 0.001). Two pairs isolate the causes. Logs and planks differ only in burn value, and the slower-burning logs led by 14.0 points (Fisher's exact test, p &lt; 0.001). Hay and planks differ only in ignition value, and the more ignitable hay led by 10.8 points (p = 0.002). Wool ignites more easily than planks but seems to lose its footing first: the block holding the flame is gone before the jump succeeds.
 
@@ -302,7 +306,7 @@ Those figures assume objects that face each other squarely. A flame can move fou
 
 ### 4.3 Directional spread on walls
 
-Fire on a wall behaves very differently depending on where it is headed (Table 5). On planks it climbed eight blocks in 38.2 s on average but needed 110.3 s to go eight blocks sideways, 2.9 times as long. The ratio was 2.5 for wool, 2.4 for leaves, and 6.7 for logs.
+Fire on a wall behaves very differently depending on where it is headed (Table 5). On planks it climbed eight blocks in 38.2 s on average but needed 110.3 s to go eight blocks sideways, 2.9 times as long. The ratio was 2.5 for wool, 2.4 for leaves, and 6.7 for logs. The wall in Figure 2 burned the same way: the fire reached the top edge while most of the lower half was still intact.
 
 <b>Table 5. Fire spread on walls: arrival rate and time</b>
 
@@ -322,6 +326,8 @@ Fire on a wall behaves very differently depending on where it is headed (Table 5
 | Leaves | Down | 47.3 (41.8–53.0) | 39.7 ± 3.4 | 34.8 | 14.7 (11.1–19.1) | 66.1 ± 4.7 | 64.8 |
 
 <sub>300 trials up and down; 600 sideways (left and right combined). Times include only fires that arrived; ± gives the 95% CI.</sub>
+
+<p align="center"><img src="../photos/pwall.jpg" width="800" alt="Figure 2"><br>Figure 2. Plank wall experiment, re-created, after (a) 300, (b) 1,200, (c) 1,800, and (d) 2,400 ticks</p>
 
 Survival shows the contrast better than speed. On planks, every one of the 270 fires that climbed four blocks went on to climb eight. Sideways, only 214 of 479 did; downward, 65 of 204. A climbing flame can reach four blocks ahead, so it probably has several chances to find new fuel before it dies. A creeping flame has to win each block in turn. Downward spread took about as long as sideways spread, 1.0–1.1 times on planks, wool, and leaves and 1.5 times on logs, as expected from equal odds one block to the side and one block down, but it failed more often in every material.
 
@@ -349,9 +355,9 @@ Where the game goes wrong is in how dependable the climb is. Wood in the laborat
 
 ### 5.1 Density and crossing probability
 
-Forests of oak log columns, five blocks tall on a 32 × 32 floor, switch from safe to doomed over a narrow range of density. At 0.16, fire crossed none of 100 forests. At 0.24 it crossed 39, at 0.28 it crossed 74, and at 0.36 it crossed all 100 (Table 6, Figure 1).
+Forests of oak log columns, five blocks tall on a 32 × 32 floor, switch from safe to doomed over a narrow range of density. At 0.16, fire crossed none of 100 forests. At 0.24 it crossed 39, at 0.28 it crossed 74, and at 0.36 it crossed all 100 (Table 6, Figure 3).
 
-<p align="center"><img src="figures/fig1.en.svg" alt="Forests crossed by fire, by forest size" width="600"><br>Figure 1. Forests crossed by fire, by forest size<br><sub>Vertical axis: percentage of forests crossed. Points are measurements, vertical bars 95% CIs, and curves fits of Eq. (3).</sub></p>
+<p align="center"><img src="figures/fig3.en.svg" alt="Forests crossed by fire, by forest size" width="600"><br>Figure 3. Forests crossed by fire, by forest size<br><sub>Vertical axis: percentage of forests crossed. Points are measurements, vertical bars 95% CIs, and curves fits of Eq. (3).</sub></p>
 
 <b>Table 6. Log forests crossed by fire, by density</b>
 
@@ -372,7 +378,9 @@ Forests of oak log columns, five blocks tall on a 32 × 32 floor, switch from sa
 
 The fitted critical density is 0.254 (95% CI 0.250–0.258), and the data show no significant departure from the logistic curve (p = 0.17). A forest that is three-quarters empty is already a coin flip.
 
-Failing to cross is not the same as doing no harm. At 0.16, where no fire crossed, 26% of the blocks still burned, since the clusters along the lit edge went up before the path ran out. Fires near the threshold were also slow, perhaps because the only connected routes wind. Crossing took 1,202 s on average at a density of 0.20 (only 8 fires, so take the figure loosely) and 644 s at 0.36.
+Failing to cross is not the same as doing no harm. At 0.16, where no fire crossed, 26% of the blocks still burned, since the clusters along the lit edge went up before the path ran out (Figure 4b). Fires near the threshold were also slow, perhaps because the only connected routes wind. Crossing took 1,202 s on average at a density of 0.20 (only 8 fires, so take the figure loosely) and 644 s at 0.36.
+
+<p align="center"><img src="../photos/pforest.jpg" width="800" alt="Figure 4"><br>Figure 4. Log forest experiment, re-created (L = 32, H = 5). Density 0.16 (a) after 2,000 ticks and (b) once the fire was out; density 0.36 (c) after 2,000 ticks and (d) once the fire was out. The fire burned 29% of the blocks in (b) and 93% in (d)</p>
 
 <a name="c52"></a>
 
@@ -386,9 +394,9 @@ Percolation theory predicts that sort of sharpening. In two dimensions the slope
 
 ### 5.3 Neighborhood and geometric lower bound
 
-Which trees can ignite which? Section 4 answers that: flames cross two empty blocks, and they may step diagonally. Working through the cases, one column can light another when their offsets satisfy |Δx| ≤ 3, |Δz| ≤ 3, and |Δx| + |Δz| ≤ 4. That makes 36 neighbors (Figure 2), nine times as many as the simplest forest-fire model allows.
+Which trees can ignite which? Section 4 answers that: flames cross two empty blocks, and they may step diagonally. Working through the cases, one column can light another when their offsets satisfy |Δx| ≤ 3, |Δz| ≤ 3, and |Δx| + |Δz| ≤ 4. That makes 36 neighbors (Figure 5), nine times as many as the simplest forest-fire model allows.
 
-<p align="center"><img src="figures/fig2.en.svg" alt="The 36 neighbors fire can reach, seen from above" width="600"><br>Figure 2. The 36 neighbors fire can reach, seen from above</p>
+<p align="center"><img src="figures/fig5.en.svg" alt="The 36 neighbors fire can reach, seen from above" width="600"><br>Figure 5. The 36 neighbors fire can reach, seen from above</p>
 
 If every one of those neighbors caught fire without fail, how sparse could a forest be and still burn? We filled large grids one random cell at a time until opposite edges connected. On a 512 × 512 grid this happened at a density of 0.115 on average (30 runs, standard error 0.0006). The number is credible: multiplied by the neighbor count it gives about 4.2, between the 4.0 implied by the published 24-neighbor threshold and the limiting value of 4.51 for very large neighborhoods [13].
 
@@ -400,9 +408,9 @@ The four-neighbor threshold of 0.592 errs in the other direction, and dangerousl
 
 ### 5.4 Effect of tree height
 
-Height makes forests easier to burn (Figure 3). The critical density fell from 0.575 for columns one block tall to 0.398 at two, 0.311 at three, 0.254 at five, and 0.223 at eight, with no overlap between the intervals of successive heights.
+Height makes forests easier to burn (Figure 6). The critical density fell from 0.575 for columns one block tall to 0.398 at two, 0.311 at three, 0.254 at five, and 0.223 at eight, with no overlap between the intervals of successive heights.
 
-<p align="center"><img src="figures/fig3.en.svg" alt="Forests crossed by fire, by tree height" width="600"><br>Figure 3. Forests crossed by fire, by tree height<br><sub>Vertical axis: percentage of forests crossed. Points are measurements, vertical bars 95% CIs, and curves fits of Eq. (3).</sub></p>
+<p align="center"><img src="figures/fig6.en.svg" alt="Forests crossed by fire, by tree height" width="600"><br>Figure 6. Forests crossed by fire, by tree height<br><sub>Vertical axis: percentage of forests crossed. Points are measurements, vertical bars 95% CIs, and curves fits of Eq. (3).</sub></p>
 
 Tall columns hold more fuel and face their neighbors along more blocks. The benefit fades: the second block lowers the threshold by 0.177, while going from five blocks to eight lowers it by only 0.031. It has to fade, because height adds no new neighbors. There are still 36, so the threshold cannot sink below 0.115.
 
@@ -426,7 +434,7 @@ Our forests bear this out, with critical densities of 0.258 on Peaceful, 0.254 o
 
 Leaves and wool are the easiest of our forest materials to ignite, with six times the ignition value of logs. A forest of them should be a tinderbox. It is closer to a firebreak.
 
-<p align="center"><img src="figures/fig4.en.svg" alt="Forests crossed by fire, by material" width="600"><br>Figure 4. Forests crossed by fire, by material<br><sub>Vertical axis: percentage of forests crossed. Points are measurements, vertical bars 95% CIs, and curves fits of Eq. (3). Leaves and wool have no critical density and therefore no curve.</sub></p>
+<p align="center"><img src="figures/fig7.en.svg" alt="Forests crossed by fire, by material" width="600"><br>Figure 7. Forests crossed by fire, by material<br><sub>Vertical axis: percentage of forests crossed. Points are measurements, vertical bars 95% CIs, and curves fits of Eq. (3). Leaves and wool have no critical density and therefore no curve.</sub></p>
 
 <b>Table 7. Forests of other materials crossed by fire, by density</b>
 
@@ -447,7 +455,7 @@ Leaves and wool are the easiest of our forest materials to ignite, with six time
 
 <sub>Forests crossed / forests lit, with the mean percentage of blocks burned in parentheses. H = 5, L = 32, Normal difficulty. Leaves at densities 0.5–0.8 pool two runs.</sub>
 
-Fire crossed 24 of 700 leaf forests (3.4%, 95% CI 2.3–5.1%) and 13 of 500 wool forests (2.6%, 1.5–4.4%), and planting more did not help it (Figure 4, Table 7). With every cell filled, fire crossed 1 forest in 50 for each material. There is no critical density to report. Planks sit in between, at 0.549, more than double the value for logs. Table 8 collects the thresholds for every condition.
+Fire crossed 24 of 700 leaf forests (3.4%, 95% CI 2.3–5.1%) and 13 of 500 wool forests (2.6%, 1.5–4.4%), and planting more did not help it (Figure 7, Table 7). With every cell filled, fire crossed 1 forest in 50 for each material. There is no critical density to report. Planks sit in between, at 0.549, more than double the value for logs. Table 8 collects the thresholds for every condition.
 
 <b>Table 8. Critical density under each condition</b>
 
@@ -567,7 +575,9 @@ A null result is weak evidence taken alone, and ours could hide a small effect: 
 
 ### 8.2 Fuel consumption
 
-Every one of 100 fires on netherrack was still burning after 30,000 ticks, 25 minutes of play. All 100 on plain stone were out. Netherrack has no burn value, so nothing is used up; the flame shines indefinitely on no fuel at all. It would be tempting to call netherrack a very slow fuel, but the code exempts it from the extinction rules by name rather than by rate.
+Every one of 100 fires on netherrack was still burning after 30,000 ticks, 25 minutes of play. All 100 on plain stone were out (Figure 8). Netherrack has no burn value, so nothing is used up; the flame shines indefinitely on no fuel at all. It would be tempting to call netherrack a very slow fuel, but the code exempts it from the extinction rules by name rather than by rate.
+
+<p align="center"><img src="../photos/pnether.jpg" width="800" alt="Figure 8"><br>Figure 8. Fire on netherrack (back row) and stone (front row), (a) at ignition and (b) after 6,000 ticks</p>
 
 <a name="c83"></a>
 
