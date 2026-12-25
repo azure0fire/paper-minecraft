@@ -1,8 +1,8 @@
-[한국어](../국문/마인크래프트의%20불에%20관한%20연구.md) · [日本語](../일문/マインクラフトの火に関する研究.md) · [PDF](A%20Study%20of%20Fire%20in%20Minecraft.pdf)
+[한국어](../국문/마인크래프트%20불의%20확산%20특성과%20임계%20밀도.md) · [日本語](../일문/マインクラフトにおける火の延焼特性と臨界密度.md) · [PDF](Fire%20Spread%20and%20Critical%20Density%20in%20Minecraft.pdf)
 
-# Fire Without Heat
+# Fire Spread and Critical Density in Minecraft
 
-<p align="center">Spread, Fuel Energy, and Missing Physics in Minecraft</p>
+<p align="center">Repeated In-Game Measurements Compared with Percolation Theory and Real Combustion</p>
 
 <p align="right">Aiden Azure</p>
 
@@ -19,50 +19,50 @@ Keywords: Minecraft, fire spread, percolation, critical density, heat of combust
 ## Contents
 
 - [1. Introduction](#c1)
-  - [1.1 A fire made of dice](#c11)
-  - [1.2 Questions](#c12)
+  - [1.1 Motivation](#c11)
+  - [1.2 Research questions](#c12)
   - [1.3 Scope](#c13)
-- [2. Background](#c2)
-  - [2.1 Why real fires grow or die](#c21)
-  - [2.2 Percolation in brief](#c22)
-  - [2.3 Energy in wood, coal, and lava](#c23)
-  - [2.4 What has been written before](#c24)
-- [3. Rules, Experiments, and Calculations](#c3)
-  - [3.1 How a fire block works](#c31)
-  - [3.2 Test server](#c32)
-  - [3.3 Experiments](#c33)
-  - [3.4 Statistics](#c34)
+- [2. Background and Related Work](#c2)
+  - [2.1 Flame spread over solid fuels](#c21)
+  - [2.2 Percolation theory and forest-fire models](#c22)
+  - [2.3 Heat content of wood, coal, and lava](#c23)
+  - [2.4 Related work](#c24)
+- [3. Methods](#c3)
+  - [3.1 Rules of the fire block](#c31)
+  - [3.2 Experimental environment](#c32)
+  - [3.3 Experimental design](#c33)
+  - [3.4 Statistical analysis](#c34)
   - [3.5 Energy calculations](#c35)
-- [4. How Far and How Fast Fire Travels](#c4)
-  - [4.1 The longest jump](#c41)
-  - [4.2 Practical firebreaks](#c42)
-  - [4.3 Climbing, creeping, and sinking](#c43)
-  - [4.4 A trap in the averages](#c44)
-  - [4.5 Against real walls](#c45)
-- [5. When Does a Forest Burn?](#c5)
-  - [5.1 The tipping point](#c51)
-  - [5.2 Bigger forests, sharper edges](#c52)
-  - [5.3 Thirty-six neighbors](#c53)
-  - [5.4 Taller trees](#c54)
-  - [5.5 Difficulty hardly matters](#c55)
-- [6. Why Leaves Do Not Carry Fire](#c6)
-  - [6.1 Four materials, two behaviors](#c61)
-  - [6.2 A race between two odds](#c62)
-- [7. What Fuel Is Worth](#c7)
-  - [7.1 Energy from nowhere](#c71)
-  - [7.2 Joules per block](#c72)
-  - [7.3 A comparison that does not need coal](#c73)
-- [8. What the Game Leaves Out](#c8)
-  - [8.1 Air](#c81)
-  - [8.2 Fuel](#c82)
-  - [8.3 Radiant heat](#c83)
-  - [8.4 The common thread](#c84)
+- [4. Range and Direction of Fire Spread](#c4)
+  - [4.1 Maximum jump distance](#c41)
+  - [4.2 Firebreak width](#c42)
+  - [4.3 Directional spread on walls](#c43)
+  - [4.4 Survivorship bias in arrival times](#c44)
+  - [4.5 Comparison with real flame spread](#c45)
+- [5. Critical Density of Log Forests](#c5)
+  - [5.1 Density and crossing probability](#c51)
+  - [5.2 Effect of forest size](#c52)
+  - [5.3 Neighborhood and geometric lower bound](#c53)
+  - [5.4 Effect of tree height](#c54)
+  - [5.5 Effect of difficulty](#c55)
+- [6. Effect of Material on Forest Fires](#c6)
+  - [6.1 Comparison of four materials](#c61)
+  - [6.2 Ratio of spread to consumption](#c62)
+- [7. Energy Content of Fuels](#c7)
+  - [7.1 Furnace fuel efficiency](#c71)
+  - [7.2 Energy content of real materials](#c72)
+  - [7.3 Direct comparison of logs and lava](#c73)
+- [8. Omitted Physics](#c8)
+  - [8.1 Oxygen](#c81)
+  - [8.2 Fuel consumption](#c82)
+  - [8.3 Radiant heat from lava](#c83)
+  - [8.4 Common features of the omissions](#c84)
 - [9. Discussion](#c9)
-  - [9.1 Do rules, theory, and game agree?](#c91)
-  - [9.2 How firm are the energy factors?](#c92)
-  - [9.3 Other explanations](#c93)
+  - [9.1 Consistency of rules, theory, and measurement](#c91)
+  - [9.2 Sensitivity of the energy comparison](#c92)
+  - [9.3 Alternative explanations](#c93)
   - [9.4 Limitations](#c94)
-  - [9.5 Grading the claims](#c95)
+  - [9.5 Strength of evidence](#c95)
 - [10. Conclusion](#c10)
 - [References](#ref)
 
@@ -72,7 +72,7 @@ Keywords: Minecraft, fire spread, percolation, critical density, heat of combust
 
 <a name="c11"></a>
 
-### 1.1 A fire made of dice
+### 1.1 Motivation
 
 Anyone who has built a wooden house in Minecraft has a story about fire. A stray flame can empty a hillside, or it can nibble at two trees and quit. Nothing in the game's picture of the world explains the difference, because the game has no picture of heat at all. A fire block rolls dice at intervals. Some rolls erase a neighboring block, others place a new flame nearby, and that is the whole of combustion.
 
@@ -82,19 +82,19 @@ Testing is the point. Papers on the physics of fictional worlds usually have to 
 
 <a name="c12"></a>
 
-### 1.2 Questions
+### 1.2 Research questions
 
 We ask five things of this fire.
 
-Q1. How far can it jump, and how do its speed and reliability depend on direction?
+Research question 1. How far can it jump, and how do its speed and reliability depend on direction?
 
-Q2. How dense must a forest be before fire crosses it, and does percolation theory predict that density?
+Research question 2. How dense must a forest be before fire crosses it, and does percolation theory predict that density?
 
-Q3. How do tree height and building material move the threshold?
+Research question 3. How do tree height and building material move the threshold?
 
-Q4. Do furnace fuels rank the way their real counterparts would by energy content?
+Research question 4. Do furnace fuels rank the way their real counterparts would by energy content?
 
-Q5. Which requirements of real combustion does the game leave out?
+Research question 5. Which requirements of real combustion does the game leave out?
 
 <a name="c13"></a>
 
@@ -106,11 +106,11 @@ Three kinds of statement need to be kept apart. Some come from reading the game'
 
 <a name="c2"></a>
 
-## 2. Background
+## 2. Background and Related Work
 
 <a name="c21"></a>
 
-### 2.1 Why real fires grow or die
+### 2.1 Flame spread over solid fuels
 
 A flame spreads over a solid by heating the fuel in front of it until that fuel gives off gas that can burn. Geometry matters, then. On a vertical wall the hot plume washes over the surface above the flame, which is why fire climbs so readily.
 
@@ -120,7 +120,7 @@ Slopes act like a gentler version of a wall. In the equation form of McArthur's 
 
 <a name="c22"></a>
 
-### 2.2 Percolation in brief
+### 2.2 Percolation theory and forest-fire models
 
 Fill the cells of a grid at random with probability p and join neighbors that are both filled. Below a critical density p<sub>c</sub> the filled cells form islands; above it, one cluster runs from edge to edge. The threshold falls as neighbors reach farther. On a square grid it is about 0.592 with four neighbors, 0.407 with eight [5], and 0.165 when each cell connects to all 24 others in the surrounding 5 × 5 square [13].
 
@@ -128,7 +128,7 @@ Read "filled" as "tree" and "joined" as "can ignite," and percolation becomes a 
 
 <a name="c23"></a>
 
-### 2.3 Energy in wood, coal, and lava
+### 2.3 Heat content of wood, coal, and lava
 
 Forest Research puts the net calorific value of oven-dry wood at 19 GJ/t and that of house coal at 27–31 GJ/t [1]. Lava is a different kind of heat source. It does not burn; it only cools and freezes. For basaltic magma at 2,190 °F (1,200 °C), Lesher and Spera give a density of 2,600 kg/m³ and a specific heat of 1,450 J/(kg·K), and they list a heat of fusion of 396 kJ/kg for gabbro, its crystalline equivalent [4].
 
@@ -136,17 +136,17 @@ Burning also has a price in air. Most organic fuels release about 13.1 MJ per ki
 
 <a name="c24"></a>
 
-### 2.4 What has been written before
+### 2.4 Related work
 
 The Minecraft Wiki documents where new flames can appear: within a 3 × 3 area, one block down to four blocks up, with odds that vary by height [6]. That is not the same as how far fire can jump between two objects, a distinction Section 4 makes precise. We searched for earlier work that measured fires in a game and set the results against percolation theory or fuel energy, and found none.
 
 <a name="c3"></a>
 
-## 3. Rules, Experiments, and Calculations
+## 3. Methods
 
 <a name="c31"></a>
 
-### 3.1 How a fire block works
+### 3.1 Rules of the fire block
 
 We read the rules from the bytecode of version 1.21.1. A fire block carries an age from 0 to 15. It wakes every 30–39 ticks (34.5 on average, or about 1.7 s at 20 ticks per second), and each time there is a 1/3 chance that its age rises by 1. On waking it does two jobs. It tries to consume the six blocks it touches, and it tries to spread to empty cells nearby.
 
@@ -176,7 +176,7 @@ Fire also has rules for dying. Without fuel beside it, a flame on solid ground d
 
 <a name="c32"></a>
 
-### 3.2 Test server
+### 3.2 Experimental environment
 
 Experiments ran on the official server software, unmodified, in an empty plains world with clear weather and Normal difficulty unless noted. Structures stood on stone, far enough apart that fire could not pass between them. Commands built each structure and lit it. Random ticks were off, which does not matter here because fire runs on scheduled ticks. We used the server's sprint function to run faster than real time; since every rule and every measurement is counted in ticks, the physics of the game is unchanged. When a run ended, we counted any flames still burning.
 
@@ -184,7 +184,7 @@ We also wrote our own simulation of the rules. It served only to check our readi
 
 <a name="c33"></a>
 
-### 3.3 Experiments
+### 3.3 Experimental design
 
 Table 2 lists the conditions. Gap and forest layouts were shuffled across the test area, and every forest received a fresh random arrangement of trees.
 
@@ -218,7 +218,7 @@ Table 2 lists the conditions. Gap and forest layouts were shuffled across the te
 
 <a name="c34"></a>
 
-### 3.4 Statistics
+### 3.4 Statistical analysis
 
 Proportions carry 95% Wilson intervals. For forests we fitted the logistic curve of Eq. (3) to the outcomes and call p<sub>50</sub>, the density with an even chance of crossing, the critical density; its interval comes from the delta method. Burn times in the two kinds of room were compared with a Mann-Whitney test.
 
@@ -259,11 +259,11 @@ The inputs are in Table 3. Nine pieces of coal make a block, so one piece is 1/9
 
 <a name="c4"></a>
 
-## 4. How Far and How Fast Fire Travels
+## 4. Range and Direction of Fire Spread
 
 <a name="c41"></a>
 
-### 4.1 The longest jump
+### 4.1 Maximum jump distance
 
 Flames live in empty cells beside fuel, never inside the fuel itself. To cross a gap of n empty blocks, a flame in the cell next to one object must light the cell next to the other, a distance of n − 1. The rules allow a step of one block sideways or down and four blocks up. The longest jumps should therefore be 2, 2, and 5 blocks, one more than the wiki's spread range in each direction.
 
@@ -292,7 +292,7 @@ Inside the limit, longer-lasting and more ignitable materials did better. The ha
 
 <a name="c42"></a>
 
-### 4.2 Practical firebreaks
+### 4.2 Firebreak width
 
 For builders, three empty blocks between structures of equal height are enough. No fire crossed that gap in 960 trials over four materials, which puts the true chance below 0.4% with 95% confidence. Two blocks are nearly useless, failing 89–99% of the time. Between floors, where fire climbs, the safe gap is six.
 
@@ -300,7 +300,7 @@ Those figures assume objects that face each other squarely. A flame can move fou
 
 <a name="c43"></a>
 
-### 4.3 Climbing, creeping, and sinking
+### 4.3 Directional spread on walls
 
 Fire on a wall behaves very differently depending on where it is headed (Table 5). On planks it climbed eight blocks in 38.2 s on average but needed 110.3 s to go eight blocks sideways, 2.9 times as long. The ratio was 2.5 for wool, 2.4 for leaves, and 6.7 for logs.
 
@@ -327,7 +327,7 @@ Survival shows the contrast better than speed. On planks, every one of the 270 f
 
 <a name="c44"></a>
 
-### 4.4 A trap in the averages
+### 4.4 Survivorship bias in arrival times
 
 Logs look like slow fuel. Sideways fires took 274.6 s on average to cover eight blocks on logs, 2.5 times as long as on planks. Yet 88.8% of them got there, against 35.7% on planks. Which material spreads fire better?
 
@@ -335,7 +335,7 @@ The averages mislead because only arrivals are timed. On planks a delayed fire r
 
 <a name="c45"></a>
 
-### 4.5 Against real walls
+### 4.5 Comparison with real flame spread
 
 Real fire climbs too, so the game has the direction right. As a rough gauge, plugging the time ratios into the slope relation of Section 2 makes a plank wall equivalent to a hill of ln 2.88 / 0.069 ≈ 15° and a log wall to one of about 28° [10]. The formula was fitted to grass and forest fires, not walls, so these angles only convey scale.
 
@@ -343,11 +343,11 @@ Where the game goes wrong is in how dependable the climb is. Wood in the laborat
 
 <a name="c5"></a>
 
-## 5. When Does a Forest Burn?
+## 5. Critical Density of Log Forests
 
 <a name="c51"></a>
 
-### 5.1 The tipping point
+### 5.1 Density and crossing probability
 
 Forests of oak log columns, five blocks tall on a 32 × 32 floor, switch from safe to doomed over a narrow range of density. At 0.16, fire crossed none of 100 forests. At 0.24 it crossed 39, at 0.28 it crossed 74, and at 0.36 it crossed all 100 (Table 6, Figure 1).
 
@@ -376,7 +376,7 @@ Failing to cross is not the same as doing no harm. At 0.16, where no fire crosse
 
 <a name="c52"></a>
 
-### 5.2 Bigger forests, sharper edges
+### 5.2 Effect of forest size
 
 In a small forest a lucky chain of trees can carry fire across even when trees are sparse. Luck runs out over distance. The critical density rose from 0.239 to 0.254 to 0.263 as forests grew from 24 to 32 to 48 blocks on a side; the first step was significant at p &lt; 0.001 and the second at p = 0.006. The curve also steepened, with k going from 35.8 to 68.9.
 
@@ -384,7 +384,7 @@ Percolation theory predicts that sort of sharpening. In two dimensions the slope
 
 <a name="c53"></a>
 
-### 5.3 Thirty-six neighbors
+### 5.3 Neighborhood and geometric lower bound
 
 Which trees can ignite which? Section 4 answers that: flames cross two empty blocks, and they may step diagonally. Working through the cases, one column can light another when their offsets satisfy |Δx| ≤ 3, |Δz| ≤ 3, and |Δx| + |Δz| ≤ 4. That makes 36 neighbors (Figure 2), nine times as many as the simplest forest-fire model allows.
 
@@ -398,7 +398,7 @@ The four-neighbor threshold of 0.592 errs in the other direction, and dangerousl
 
 <a name="c54"></a>
 
-### 5.4 Taller trees
+### 5.4 Effect of tree height
 
 Height makes forests easier to burn (Figure 3). The critical density fell from 0.575 for columns one block tall to 0.398 at two, 0.311 at three, 0.254 at five, and 0.223 at eight, with no overlap between the intervals of successive heights.
 
@@ -410,7 +410,7 @@ One-block trees come close to the four-neighbor value of 0.592, which looks like
 
 <a name="c55"></a>
 
-### 5.5 Difficulty hardly matters
+### 5.5 Effect of difficulty
 
 Difficulty appears in Eq. (2), so Hard mode ought to burn faster. For wood it barely can. With g = 5, Peaceful and Normal both give a 2% chance at every age, and Hard gives 3% only for flames aged 0–3. Rounding down erases the rest.
 
@@ -418,11 +418,11 @@ Our forests bear this out, with critical densities of 0.258 on Peaceful, 0.254 o
 
 <a name="c6"></a>
 
-## 6. Why Leaves Do Not Carry Fire
+## 6. Effect of Material on Forest Fires
 
 <a name="c61"></a>
 
-### 6.1 Four materials, two behaviors
+### 6.1 Comparison of four materials
 
 Leaves and wool are the easiest of our forest materials to ignite, with six times the ignition value of logs. A forest of them should be a tinderbox. It is closer to a firebreak.
 
@@ -472,7 +472,7 @@ These fires do not run out of forest. At a density of 0.8 about half the leaf bl
 
 <a name="c62"></a>
 
-### 6.2 A race between two odds
+### 6.2 Ratio of spread to consumption
 
 One ratio sorts the materials. Divide the chance that a new flame lights a given neighboring cell by the chance, b/300, that it destroys a block beside it. The result estimates how many times fire is handed on, per cell, in the lifetime of one block. It comes to 0.02 / (5/300) = 1.2 for logs, 0.02 / (20/300) = 0.3 for planks, and 0.03 / (60/300) = 0.15 for leaves and wool.
 
@@ -482,11 +482,11 @@ We would not push the ratio further than an ordering. It ignores the aging of fl
 
 <a name="c7"></a>
 
-## 7. What Fuel Is Worth
+## 7. Energy Content of Fuels
 
 <a name="c71"></a>
 
-### 7.1 Energy from nowhere
+### 7.1 Furnace fuel efficiency
 
 Furnaces are perfectly consistent: ten trials per fuel gave ten identical counts (Table 9). They are not consistent with conservation of energy.
 
@@ -511,7 +511,7 @@ Nine pieces of coal smelt 72 items, but pressed into a block they smelt 80, a ga
 
 <a name="c72"></a>
 
-### 7.2 Joules per block
+### 7.2 Energy content of real materials
 
 What would the real materials deliver? A piece of coal, 1/9 m³ at 850 kg/m³, weighs 94.4 kg and holds about 2.74 GJ. A cubic meter of dry oak at 500 kg/m³ holds 9.5 GJ. A cubic meter of lava cooling from 1,200 °C to 20 °C gives up 2,600 kg × (1.2 kJ/(kg·K) × 1,180 K + 396 kJ/kg) ≈ 4.71 GJ.
 
@@ -530,7 +530,7 @@ Measured against coal, a real log is worth 3.47 pieces and the game pays 0.19, s
 
 <a name="c73"></a>
 
-### 7.3 A comparison that does not need coal
+### 7.3 Direct comparison of logs and lava
 
 Those factors lean on one shaky number, the mass of a piece of coal. The 850 kg/m³ figure is for loose lumps with air between them. Treat the block as solid coal at an assumed 1,350 kg/m³, and a piece holds 4.35 GJ; logs are then short by about 11.6 and lava over by about 11.5.
 
@@ -542,11 +542,11 @@ We compare stored energy only. A real furnace also has a flame temperature and l
 
 <a name="c8"></a>
 
-## 8. What the Game Leaves Out
+## 8. Omitted Physics
 
 <a name="c81"></a>
 
-### 8.1 Air
+### 8.1 Oxygen
 
 A block of oak needs 9,500 MJ / 13.1 MJ/kg ≈ 725 kg of oxygen, the content of about 2,600 m³ of air, or a cube 13.7 m (45 ft) on a side. Our sealed rooms held 26 m³. The 7.27 kg of oxygen inside could support about 95 MJ of burning, 1.0% of the log. If flames are assumed to fail once oxygen drops to 15%, only about 0.3% would burn. A real log in that room would end up scorched and otherwise whole.
 
@@ -565,13 +565,13 @@ A null result is weak evidence taken alone, and ours could hide a small effect: 
 
 <a name="c82"></a>
 
-### 8.2 Fuel
+### 8.2 Fuel consumption
 
 Every one of 100 fires on netherrack was still burning after 30,000 ticks, 25 minutes of play. All 100 on plain stone were out. Netherrack has no burn value, so nothing is used up; the flame shines indefinitely on no fuel at all. It would be tempting to call netherrack a very slow fuel, but the code exempts it from the extinction rules by name rather than by rate.
 
 <a name="c83"></a>
 
-### 8.3 Radiant heat
+### 8.3 Radiant heat from lava
 
 Fresh lava should be painful to stand near. A surface at 2,190 °F (1,200 °C) with an assumed emissivity of 0.9 radiates about 240 kW/m². NOAA lists 2 kW/m² as painful within 60 seconds, 5 kW/m² as enough for second-degree burns, and 10 kW/m² as potentially lethal [8]. Facing one square meter of lava, a person would meet those levels at about 6.2 m, 3.9 m, and 2.8 m (20, 13, and 9 ft).
 
@@ -581,7 +581,7 @@ The cows did not notice. Forty of them stood 0, 1, 3, or 6 blocks from lava for 
 
 <a name="c84"></a>
 
-### 8.4 The common thread
+### 8.4 Common features of the omissions
 
 All three omissions are of the same kind. A block in Minecraft consults its neighbors and nothing else. Oxygen, temperature, and radiation are fields, spread through the space between things, and a system that only asks what is next door has nowhere to keep them. Flames that leap several blocks may stand in for sparks and radiant ignition, but they act on wood and never on skin.
 
@@ -591,9 +591,9 @@ All three omissions are of the same kind. A block in Minecraft consults its neig
 
 <a name="c91"></a>
 
-### 9.1 Do rules, theory, and game agree?
+### 9.1 Consistency of rules, theory, and measurement
 
-Mostly, yes (Table 12). Jump limits derived on paper matched the game exactly, and our independent simulation landed close to the measured probabilities and times. We take that as good evidence that we read the code correctly.
+Rules, theory, and measurement largely agree (Table 12). Jump limits derived on paper matched the game exactly, and our independent simulation landed close to the measured probabilities and times. We take that as good evidence that we read the code correctly.
 
 <b>Table 12. Predictions and measurements</b>
 
@@ -615,7 +615,7 @@ Percolation gets two things right. It supplies a floor under the critical densit
 
 <a name="c92"></a>
 
-### 9.2 How firm are the energy factors?
+### 9.2 Sensitivity of the energy comparison
 
 Every combination of assumptions we tried left logs undervalued and lava overvalued (Table 13). The size of each error against coal moves a good deal with coal's density, and we advise against quoting it as a single number. The log-to-lava factor does not depend on coal and never fell below 88.
 
@@ -636,7 +636,7 @@ Every combination of assumptions we tried left logs undervalued and lava overval
 
 <a name="c93"></a>
 
-### 9.3 Other explanations
+### 9.3 Alternative explanations
 
 <b>Did sprinting distort the fires?</b> Unlikely. Updates and measurements both count ticks, and an independent simulation agrees with the results.
 
@@ -660,7 +660,7 @@ Three inputs are assumptions we could not trace to a primary source: the density
 
 <a name="c95"></a>
 
-### 9.5 Grading the claims
+### 9.5 Strength of evidence
 
 Table 14 ranks our main claims by the support behind them. Those backed by both code and measurement come first; those that rest on assumed values or on interpretation deserve more caution.
 
